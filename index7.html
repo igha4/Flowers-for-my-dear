@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 Марта ❤️</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+background:linear-gradient(135deg,#ffe6f0,#fff7fb);
+}
+
+/* TEKST */
+
+.text-box{
+position:absolute;
+top:20%;
+left:50%;
+transform:translateX(-50%);
+text-align:center;
+width:90%;
+max-width:420px;
+z-index:10;
+}
+
+h1{
+font-size:26px;
+color:#b30059;
+animation:fade 2s;
+}
+
+p{
+font-size:18px;
+color:#660033;
+animation:fade 4s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1;}
+}
+
+/* DUGME */
+
+button{
+margin-top:15px;
+padding:12px 24px;
+font-size:16px;
+border:none;
+border-radius:25px;
+background:#ff4da6;
+color:white;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* PORUKA */
+
+#loveMsg{
+position:absolute;
+top:45%;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+max-width:400px;
+text-align:center;
+font-size:20px;
+color:#660033;
+z-index:10;
+}
+
+/* CVECE */
+
+.flower{
+position:absolute;
+font-size:26px;
+transition:transform 3s linear;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+<source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="text-box">
+
+<h1>
+Счастливого 8 Марта моей самой красивой  
+и самой чудесной девушке!
+</h1>
+
+<p>
+Продолжай быть самым большим доказательством того,  
+что для девушек не существует границ успеха.
+</p>
+
+<button onclick="start()">Нажми сюда ❤️</button>
+
+</div>
+
+<div id="loveMsg"></div>
+
+<script>
+
+/* GENERISANJE SRCA */
+
+let heart = [];
+for(let t=0; t<Math.PI*2; t+=0.15){
+
+let x = 16*Math.pow(Math.sin(t),3);
+let y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+
+heart.push({x:x*8,y:-y*8});
+}
+
+let indexHeart=0;
+
+/* CVECE */
+
+function createFlower(){
+
+if(indexHeart>=heart.length) return;
+
+let flower=document.createElement("div");
+flower.className="flower";
+flower.innerHTML="💐";
+
+let startX = Math.random()<0.5 ? -40 : window.innerWidth+40;
+let startY = window.innerHeight;
+
+flower.style.left=startX+"px";
+flower.style.top=startY+"px";
+
+document.body.appendChild(flower);
+
+let centerX = window.innerWidth/2;
+let centerY = window.innerHeight*0.70;
+
+let point = heart[indexHeart];
+indexHeart++;
+
+setTimeout(()=>{
+
+flower.style.transform=
+`translate(${centerX+point.x-startX}px,${centerY+point.y-startY}px)`;
+
+},50);
+
+}
+
+/* PORUKA */
+
+const text="Где бы ты ни находилась в мире, я всегда буду любить тебя всем своим сердцем.";
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("loveMsg").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,60);
+}
+
+}
+
+/* START */
+
+function start(){
+
+document.getElementById("music").play();
+
+type();
+
+setInterval(createFlower,200);
+
+}
+
+</script>
+
+</body>
+</html>
